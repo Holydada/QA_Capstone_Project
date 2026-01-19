@@ -1,0 +1,1000 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testcases>
+  <!-- ========================================== -->
+  <!-- LOGIN MODULE TEST CASES -->
+  <!-- ========================================== -->
+  <testsuite name="Login Module">
+    
+    <!-- Test Case 1: Valid Login -->
+    <testcase name="TC_LOGIN_001 - Valid Login with Correct Credentials">
+      <node_order>1</node_order>
+      <externalid>TC_LOGIN_001</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify that user can successfully login with valid username and password]]></summary>
+      <preconditions><![CDATA[
+1. OrangeHRM application is accessible
+2. User has valid credentials (Admin/admin123)
+3. Browser is open
+      ]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>3</importance>
+      <estimated_exec_duration>2</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Navigate to OrangeHRM login page]]></actions>
+          <expectedresults><![CDATA[Login page is displayed with username and password fields]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Enter valid username: Admin]]></actions>
+          <expectedresults><![CDATA[Username is entered in the username field]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Enter valid password: admin123]]></actions>
+          <expectedresults><![CDATA[Password is entered in the password field (masked)]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>4</step_number>
+          <actions><![CDATA[Click on Login button]]></actions>
+          <expectedresults><![CDATA[User is redirected to Dashboard page. Dashboard URL contains '/dashboard'. Welcome message is displayed]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 2: Invalid Login - Wrong Password -->
+    <testcase name="TC_LOGIN_002 - Invalid Login with Wrong Password">
+      <node_order>2</node_order>
+      <externalid>TC_LOGIN_002</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify that user cannot login with invalid password]]></summary>
+      <preconditions><![CDATA[
+1. OrangeHRM application is accessible
+2. Browser is open
+      ]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>3</importance>
+      <estimated_exec_duration>2</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Navigate to OrangeHRM login page]]></actions>
+          <expectedresults><![CDATA[Login page is displayed]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Enter valid username: Admin]]></actions>
+          <expectedresults><![CDATA[Username is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Enter invalid password: wrongpass123]]></actions>
+          <expectedresults><![CDATA[Password is entered (masked)]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>4</step_number>
+          <actions><![CDATA[Click on Login button]]></actions>
+          <expectedresults><![CDATA[Error message "Invalid credentials" is displayed. User remains on login page]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 3: Invalid Login - Wrong Username -->
+    <testcase name="TC_LOGIN_003 - Invalid Login with Wrong Username">
+      <node_order>3</node_order>
+      <externalid>TC_LOGIN_003</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify that user cannot login with invalid username]]></summary>
+      <preconditions><![CDATA[OrangeHRM application is accessible]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>3</importance>
+      <estimated_exec_duration>2</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Navigate to login page]]></actions>
+          <expectedresults><![CDATA[Login page is displayed]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Enter invalid username: InvalidUser]]></actions>
+          <expectedresults><![CDATA[Username is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Enter valid password: admin123]]></actions>
+          <expectedresults><![CDATA[Password is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>4</step_number>
+          <actions><![CDATA[Click Login button]]></actions>
+          <expectedresults><![CDATA[Error message "Invalid credentials" is displayed]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 4: Empty Username -->
+    <testcase name="TC_LOGIN_004 - Login with Empty Username">
+      <node_order>4</node_order>
+      <externalid>TC_LOGIN_004</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify validation when username field is empty]]></summary>
+      <preconditions><![CDATA[OrangeHRM application is accessible]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>2</importance>
+      <estimated_exec_duration>1</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Navigate to login page]]></actions>
+          <expectedresults><![CDATA[Login page is displayed]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Leave username field empty]]></actions>
+          <expectedresults><![CDATA[Username field is empty]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Enter password: admin123]]></actions>
+          <expectedresults><![CDATA[Password is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>4</step_number>
+          <actions><![CDATA[Click Login button]]></actions>
+          <expectedresults><![CDATA[Validation message "Required" is displayed for username field]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 5: Empty Password -->
+    <testcase name="TC_LOGIN_005 - Login with Empty Password">
+      <node_order>5</node_order>
+      <externalid>TC_LOGIN_005</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify validation when password field is empty]]></summary>
+      <preconditions><![CDATA[OrangeHRM application is accessible]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>2</importance>
+      <estimated_exec_duration>1</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Navigate to login page]]></actions>
+          <expectedresults><![CDATA[Login page is displayed]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Enter username: Admin]]></actions>
+          <expectedresults><![CDATA[Username is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Leave password field empty]]></actions>
+          <expectedresults><![CDATA[Password field is empty]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>4</step_number>
+          <actions><![CDATA[Click Login button]]></actions>
+          <expectedresults><![CDATA[Validation message "Required" is displayed for password field]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 6: Both Fields Empty -->
+    <testcase name="TC_LOGIN_006 - Login with Both Fields Empty">
+      <node_order>6</node_order>
+      <externalid>TC_LOGIN_006</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify validation when both username and password are empty]]></summary>
+      <preconditions><![CDATA[OrangeHRM application is accessible]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>2</importance>
+      <estimated_exec_duration>1</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Navigate to login page]]></actions>
+          <expectedresults><![CDATA[Login page is displayed]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Leave both username and password fields empty]]></actions>
+          <expectedresults><![CDATA[Both fields are empty]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Click Login button]]></actions>
+          <expectedresults><![CDATA[Validation message "Required" is displayed for both fields]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+  </testsuite>
+
+  <!-- ========================================== -->
+  <!-- RECRUITMENT MODULE - CANDIDATES TEST CASES -->
+  <!-- ========================================== -->
+  <testsuite name="Recruitment Module - Candidates">
+    
+    <!-- Test Case 1: Add New Candidate with Valid Data -->
+    <testcase name="TC_CAND_001 - Add New Candidate Successfully">
+      <node_order>1</node_order>
+      <externalid>TC_CAND_001</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify that a new candidate can be added with all mandatory fields filled]]></summary>
+      <preconditions><![CDATA[
+1. User is logged in as Admin
+2. Navigate to Recruitment > Candidates
+      ]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>3</importance>
+      <estimated_exec_duration>3</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Click on "Add" button]]></actions>
+          <expectedresults><![CDATA[Add Candidate form is displayed]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Enter First Name: John]]></actions>
+          <expectedresults><![CDATA[First name is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Enter Last Name: Doe]]></actions>
+          <expectedresults><![CDATA[Last name is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>4</step_number>
+          <actions><![CDATA[Enter Email: john.doe@example.com]]></actions>
+          <expectedresults><![CDATA[Email is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>5</step_number>
+          <actions><![CDATA[Select Vacancy from dropdown]]></actions>
+          <expectedresults><![CDATA[Vacancy is selected]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>6</step_number>
+          <actions><![CDATA[Click Save button]]></actions>
+          <expectedresults><![CDATA[Success message is displayed. Candidate is added to the list]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 2: Mandatory Field Validation - First Name -->
+    <testcase name="TC_CAND_002 - Validate Mandatory First Name Field">
+      <node_order>2</node_order>
+      <externalid>TC_CAND_002</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify validation when First Name is empty]]></summary>
+      <preconditions><![CDATA[User is on Add Candidate page]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>2</importance>
+      <estimated_exec_duration>2</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Leave First Name field empty]]></actions>
+          <expectedresults><![CDATA[First Name field is empty]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Fill other mandatory fields (Last Name, Email, Vacancy)]]></actions>
+          <expectedresults><![CDATA[Other fields are filled]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Click Save button]]></actions>
+          <expectedresults><![CDATA[Error message "Required" is displayed for First Name field]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 3: Mandatory Field Validation - Last Name -->
+    <testcase name="TC_CAND_003 - Validate Mandatory Last Name Field">
+      <node_order>3</node_order>
+      <externalid>TC_CAND_003</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify validation when Last Name is empty]]></summary>
+      <preconditions><![CDATA[User is on Add Candidate page]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>2</importance>
+      <estimated_exec_duration>2</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Enter First Name]]></actions>
+          <expectedresults><![CDATA[First Name is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Leave Last Name field empty]]></actions>
+          <expectedresults><![CDATA[Last Name field is empty]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Fill Email and Vacancy fields]]></actions>
+          <expectedresults><![CDATA[Email and Vacancy are filled]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>4</step_number>
+          <actions><![CDATA[Click Save button]]></actions>
+          <expectedresults><![CDATA[Error message "Required" is displayed for Last Name field]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 4: Email Validation -->
+    <testcase name="TC_CAND_004 - Validate Email Format">
+      <node_order>4</node_order>
+      <externalid>TC_CAND_004</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify email field validation with invalid format]]></summary>
+      <preconditions><![CDATA[User is on Add Candidate page]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>2</importance>
+      <estimated_exec_duration>2</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Enter First Name and Last Name]]></actions>
+          <expectedresults><![CDATA[Names are entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Enter invalid email: invalidemail]]></actions>
+          <expectedresults><![CDATA[Invalid email is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Select Vacancy]]></actions>
+          <expectedresults><![CDATA[Vacancy is selected]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>4</step_number>
+          <actions><![CDATA[Click Save button]]></actions>
+          <expectedresults><![CDATA[Error message "Expected format: admin@example.com" is displayed]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 5: Search Candidate by Job Title -->
+    <testcase name="TC_CAND_005 - Search Candidate by Job Title">
+      <node_order>5</node_order>
+      <externalid>TC_CAND_005</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify search functionality using Job Title filter]]></summary>
+      <preconditions><![CDATA[
+1. User is logged in
+2. At least one candidate exists in the system
+3. Navigate to Recruitment > Candidates
+      ]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>2</importance>
+      <estimated_exec_duration>2</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Enter Job Title in search field]]></actions>
+          <expectedresults><![CDATA[Job Title is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Click Search button]]></actions>
+          <expectedresults><![CDATA[Search results display candidates matching the Job Title]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 6: Search Candidate by Hiring Manager -->
+    <testcase name="TC_CAND_006 - Search Candidate by Hiring Manager">
+      <node_order>6</node_order>
+      <externalid>TC_CAND_006</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify search functionality using Hiring Manager filter]]></summary>
+      <preconditions><![CDATA[User is on Candidates page with existing candidates]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>2</importance>
+      <estimated_exec_duration>2</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Select Hiring Manager from dropdown]]></actions>
+          <expectedresults><![CDATA[Hiring Manager is selected]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Click Search button]]></actions>
+          <expectedresults><![CDATA[Search results display candidates for the selected Hiring Manager]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+  </testsuite>
+
+  <!-- ========================================== -->
+  <!-- RECRUITMENT MODULE - VACANCIES TEST CASES -->
+  <!-- ========================================== -->
+  <testsuite name="Recruitment Module - Vacancies">
+    
+    <!-- Test Case 1: Add New Vacancy Successfully -->
+    <testcase name="TC_VAC_001 - Add New Vacancy with All Mandatory Fields">
+      <node_order>1</node_order>
+      <externalid>TC_VAC_001</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify that a new vacancy can be added successfully with all mandatory fields]]></summary>
+      <preconditions><![CDATA[
+1. User is logged in as Admin
+2. Navigate to Recruitment > Vacancies
+      ]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>3</importance>
+      <estimated_exec_duration>3</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Click on "Add" button]]></actions>
+          <expectedresults><![CDATA[Add Vacancy form is displayed]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Enter Vacancy Name: Senior QA Engineer]]></actions>
+          <expectedresults><![CDATA[Vacancy Name is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Select Job Title from dropdown]]></actions>
+          <expectedresults><![CDATA[Job Title is selected]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>4</step_number>
+          <actions><![CDATA[Enter Number of Positions: 5]]></actions>
+          <expectedresults><![CDATA[Number of Positions is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>5</step_number>
+          <actions><![CDATA[Select Hiring Manager]]></actions>
+          <expectedresults><![CDATA[Hiring Manager is selected]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>6</step_number>
+          <actions><![CDATA[Click Save button]]></actions>
+          <expectedresults><![CDATA[Success message is displayed. Vacancy is added to the vacancy list]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 2: Mandatory Field - Vacancy Name -->
+    <testcase name="TC_VAC_002 - Validate Mandatory Vacancy Name Field">
+      <node_order>2</node_order>
+      <externalid>TC_VAC_002</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify validation when Vacancy Name is empty]]></summary>
+      <preconditions><![CDATA[User is on Add Vacancy page]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>3</importance>
+      <estimated_exec_duration>2</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Leave Vacancy Name field empty]]></actions>
+          <expectedresults><![CDATA[Vacancy Name field is empty]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Fill other mandatory fields (Job Title, Number of Positions)]]></actions>
+          <expectedresults><![CDATA[Other fields are filled]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Click Save button]]></actions>
+          <expectedresults><![CDATA[Error message "Required" is displayed for Vacancy Name field]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 3: Mandatory Field - Job Title -->
+    <testcase name="TC_VAC_003 - Validate Mandatory Job Title Field">
+      <node_order>3</node_order>
+      <externalid>TC_VAC_003</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify validation when Job Title is not selected]]></summary>
+      <preconditions><![CDATA[User is on Add Vacancy page]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>3</importance>
+      <estimated_exec_duration>2</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Enter Vacancy Name]]></actions>
+          <expectedresults><![CDATA[Vacancy Name is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Leave Job Title dropdown unselected]]></actions>
+          <expectedresults><![CDATA[Job Title is not selected]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Enter Number of Positions]]></actions>
+          <expectedresults><![CDATA[Number of Positions is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>4</step_number>
+          <actions><![CDATA[Click Save button]]></actions>
+          <expectedresults><![CDATA[Error message "Required" is displayed for Job Title field]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 4: Mandatory Field - Number of Positions -->
+    <testcase name="TC_VAC_004 - Validate Mandatory Number of Positions Field">
+      <node_order>4</node_order>
+      <externalid>TC_VAC_004</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify validation when Number of Positions is empty]]></summary>
+      <preconditions><![CDATA[User is on Add Vacancy page]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>3</importance>
+      <estimated_exec_duration>2</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Enter Vacancy Name]]></actions>
+          <expectedresults><![CDATA[Vacancy Name is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Select Job Title]]></actions>
+          <expectedresults><![CDATA[Job Title is selected]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Leave Number of Positions field empty]]></actions>
+          <expectedresults><![CDATA[Number of Positions field is empty]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>4</step_number>
+          <actions><![CDATA[Click Save button]]></actions>
+          <expectedresults><![CDATA[Error message "Required" is displayed for Number of Positions field]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 5: Invalid Number of Positions - Negative Value -->
+    <testcase name="TC_VAC_005 - Validate Negative Number of Positions">
+      <node_order>5</node_order>
+      <externalid>TC_VAC_005</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify validation when negative value is entered for Number of Positions]]></summary>
+      <preconditions><![CDATA[User is on Add Vacancy page]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>2</importance>
+      <estimated_exec_duration>2</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Enter Vacancy Name and select Job Title]]></actions>
+          <expectedresults><![CDATA[Fields are filled]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Enter negative value in Number of Positions: -5]]></actions>
+          <expectedresults><![CDATA[Negative value is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Click Save button]]></actions>
+          <expectedresults><![CDATA[Error message indicating invalid value is displayed]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 6: Invalid Number of Positions - Zero -->
+    <testcase name="TC_VAC_006 - Validate Zero Number of Positions">
+      <node_order>6</node_order>
+      <externalid>TC_VAC_006</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify validation when zero is entered for Number of Positions]]></summary>
+      <preconditions><![CDATA[User is on Add Vacancy page]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>2</importance>
+      <estimated_exec_duration>2</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Enter Vacancy Name and select Job Title]]></actions>
+          <expectedresults><![CDATA[Fields are filled]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Enter 0 in Number of Positions field]]></actions>
+          <expectedresults><![CDATA[Zero is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Click Save button]]></actions>
+          <expectedresults><![CDATA[Error message indicating invalid value is displayed]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 7: Invalid Number of Positions - Decimal Value -->
+    <testcase name="TC_VAC_007 - Validate Decimal Number of Positions">
+      <node_order>7</node_order>
+      <externalid>TC_VAC_007</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify validation when decimal value is entered for Number of Positions]]></summary>
+      <preconditions><![CDATA[User is on Add Vacancy page]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>2</importance>
+      <estimated_exec_duration>2</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Enter Vacancy Name and select Job Title]]></actions>
+          <expectedresults><![CDATA[Fields are filled]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Enter decimal value: 5.5]]></actions>
+          <expectedresults><![CDATA[Decimal value is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Click Save button]]></actions>
+          <expectedresults><![CDATA[System either rounds to integer or shows validation error]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 8: Vacancy Name Length Validation -->
+    <testcase name="TC_VAC_008 - Validate Vacancy Name Maximum Length">
+      <node_order>8</node_order>
+      <externalid>TC_VAC_008</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify validation for maximum character limit in Vacancy Name]]></summary>
+      <preconditions><![CDATA[User is on Add Vacancy page]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>2</importance>
+      <estimated_exec_duration>2</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Enter very long Vacancy Name (more than 50 characters)]]></actions>
+          <expectedresults><![CDATA[Long text is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Fill other mandatory fields]]></actions>
+          <expectedresults><![CDATA[Other fields are filled]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Click Save button]]></actions>
+          <expectedresults><![CDATA[System either accepts or shows character limit error]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 9: Add Vacancy with Description -->
+    <testcase name="TC_VAC_009 - Add Vacancy with Description Field">
+      <node_order>9</node_order>
+      <externalid>TC_VAC_009</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify that vacancy can be added with description]]></summary>
+      <preconditions><![CDATA[User is on Add Vacancy page]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>2</importance>
+      <estimated_exec_duration>3</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Fill all mandatory fields]]></actions>
+          <expectedresults><![CDATA[Mandatory fields are filled]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Enter description in Description field]]></actions>
+          <expectedresults><![CDATA[Description is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Click Save button]]></actions>
+          <expectedresults><![CDATA[Vacancy is saved successfully with description]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 10: Search Vacancy by Job Title -->
+    <testcase name="TC_VAC_010 - Search Vacancy by Job Title">
+      <node_order>10</node_order>
+      <externalid>TC_VAC_010</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify search functionality using Job Title filter]]></summary>
+      <preconditions><![CDATA[
+1. User is logged in
+2. At least one vacancy exists
+3. Navigate to Recruitment > Vacancies
+      ]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>2</importance>
+      <estimated_exec_duration>2</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Select Job Title from dropdown filter]]></actions>
+          <expectedresults><![CDATA[Job Title is selected]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Click Search button]]></actions>
+          <expectedresults><![CDATA[Search results display vacancies matching the selected Job Title]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 11: Search Vacancy by Hiring Manager -->
+    <testcase name="TC_VAC_011 - Search Vacancy by Hiring Manager">
+      <node_order>11</node_order>
+      <externalid>TC_VAC_011</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify search functionality using Hiring Manager filter]]></summary>
+      <preconditions><![CDATA[User is on Vacancies page with existing vacancies]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>2</importance>
+      <estimated_exec_duration>2</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Enter or select Hiring Manager name]]></actions>
+          <expectedresults><![CDATA[Hiring Manager is selected]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Click Search button]]></actions>
+          <expectedresults><![CDATA[Search results display vacancies for the selected Hiring Manager]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 12: Search Vacancy by Vacancy Name -->
+    <testcase name="TC_VAC_012 - Search Vacancy by Vacancy Name">
+      <node_order>12</node_order>
+      <externalid>TC_VAC_012</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify search functionality using Vacancy Name]]></summary>
+      <preconditions><![CDATA[User is on Vacancies page with existing vacancies]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>2</importance>
+      <estimated_exec_duration>2</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Enter Vacancy Name in search field]]></actions>
+          <expectedresults><![CDATA[Vacancy Name is entered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Click Search button]]></actions>
+          <expectedresults><![CDATA[Search results display vacancies matching the entered name]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 13: Search with Multiple Filters -->
+    <testcase name="TC_VAC_013 - Search Vacancy with Multiple Filters">
+      <node_order>13</node_order>
+      <externalid>TC_VAC_013</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify search functionality using multiple filters simultaneously]]></summary>
+      <preconditions><![CDATA[User is on Vacancies page with existing vacancies]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>2</importance>
+      <estimated_exec_duration>2</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Select Job Title from dropdown]]></actions>
+          <expectedresults><![CDATA[Job Title is selected]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Select Hiring Manager]]></actions>
+          <expectedresults><![CDATA[Hiring Manager is selected]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Select Status (Active/Closed)]]></actions>
+          <expectedresults><![CDATA[Status is selected]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>4</step_number>
+          <actions><![CDATA[Click Search button]]></actions>
+          <expectedresults><![CDATA[Search results display vacancies matching all selected filters]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 14: Reset Search Filters -->
+    <testcase name="TC_VAC_014 - Reset Search Filters">
+      <node_order>14</node_order>
+      <externalid>TC_VAC_014</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify that Reset button clears all search filters]]></summary>
+      <preconditions><![CDATA[User is on Vacancies page with search filters applied]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>2</importance>
+      <estimated_exec_duration>1</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Apply multiple search filters]]></actions>
+          <expectedresults><![CDATA[Filters are applied and results are filtered]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Click Reset button]]></actions>
+          <expectedresults><![CDATA[All filters are cleared and full vacancy list is displayed]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+    <!-- Test Case 15: Edit Existing Vacancy -->
+    <testcase name="TC_VAC_015 - Edit Existing Vacancy">
+      <node_order>15</node_order>
+      <externalid>TC_VAC_015</externalid>
+      <version>1</version>
+      <summary><![CDATA[Verify that existing vacancy can be edited successfully]]></summary>
+      <preconditions><![CDATA[
+1. User is logged in
+2. At least one vacancy exists
+3. Navigate to Recruitment > Vacancies
+      ]]></preconditions>
+      <execution_type>1</execution_type>
+      <importance>2</importance>
+      <estimated_exec_duration>3</estimated_exec_duration>
+      <status>7</status>
+      <steps>
+        <step>
+          <step_number>1</step_number>
+          <actions><![CDATA[Click on edit icon for an existing vacancy]]></actions>
+          <expectedresults><![CDATA[Edit Vacancy form is displayed with existing data]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>2</step_number>
+          <actions><![CDATA[Modify Vacancy Name or Number of Positions]]></actions>
+          <expectedresults><![CDATA[Changes are made to the fields]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+        <step>
+          <step_number>3</step_number>
+          <actions><![CDATA[Click Save button]]></actions>
+          <expectedresults><![CDATA[Success message is displayed. Vacancy is updated with new information]]></expectedresults>
+          <execution_type>1</execution_type>
+        </step>
+      </steps>
+    </testcase>
+
+  </testsuite>
+
+</testcases>

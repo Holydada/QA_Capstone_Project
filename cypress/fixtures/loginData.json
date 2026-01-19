@@ -1,0 +1,33 @@
+{
+  "validLogin": {
+    "username": "Admin",
+    "password": "admin123"
+  },
+  "invalidLogins": [
+    {
+      "username": "InvalidUser",
+      "password": "admin123",
+      "description": "Invalid username"
+    },
+    {
+      "username": "Admin",
+      "password": "wrongpassword",
+      "description": "Invalid password"
+    },
+    {
+      "username": "",
+      "password": "admin123",
+      "description": "Empty username"
+    },
+    {
+      "username": "Admin",
+      "password": "",
+      "description": "Empty password"
+    },
+    {
+      "username": "",
+      "password": "",
+      "description": "Both fields empty"
+    }
+  ]
+}

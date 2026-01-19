@@ -1,0 +1,18 @@
+{
+  "validVacancies": [
+    {
+      "vacancyName": "Senior QA Engineer",
+      "jobTitle": "QA Engineer",
+      "hiringManager": "Odis Adalwin",
+      "numberOfPositions": "3",
+      "description": "Looking for experienced QA professionals"
+    },
+    {
+      "vacancyName": "Automation Test Lead",
+      "jobTitle": "Automaton Tester",
+      "hiringManager": "Odis Adalwin",
+      "numberOfPositions": "2",
+      "description": "Lead automation testing initiatives"
+    }
+  ]
+}
